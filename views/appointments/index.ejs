@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<!-- CSS-only slider (vanilla CSS) -->
+<section class="css-slider">
+  <input type="radio" name="slides" id="s1" checked>
+  <input type="radio" name="slides" id="s2">
+
+  <div class="slides">
+    <div class="slide slide--diana">
+      <div class="hero-overlay"><div class="hero-caption">Keep track of upcoming vaccines — stay prepared</div></div>
+    </div>
+    <div class="slide slide--unsplash">
+      <div class="hero-overlay"><div class="hero-caption">Schedule and manage appointments easily</div></div>
+    </div>
+  </div>
+
+  
+
+  <div class="slider-nav">
+    <label for="s1" class="nav-btn">◀</label>
+    <label for="s2" class="nav-btn">▶</label>
+  </div>
+</section>
+
+<h2>Your Appointments</h2>
+
+<ul class="list">
+  <% appointments.forEach(ap => { %>
+    <li>
+      <strong><%= ap.childName %></strong> — 
+      <%= ap.vaccine ? ap.vaccine.name : 'No Vaccine Selected' %> on 
+      <%= new Date(ap.scheduledAt).toLocaleDateString() %>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('../partials/footer') %>
+
+<!-- Auto-advance for CSS-only slider (small JS) -->
+<script>
+  (function(){
+    const slider = document.querySelector('.css-slider');
+    if (!slider) return;
+    const inputs = slider.querySelectorAll('input[name="slides"]');
+    let idx = 0;
+    let running = true;
+    function next(){ idx = (idx+1) % inputs.length; inputs[idx].checked = true; }
+    let timer = setInterval(()=>{ if (running) next(); }, 5000);
+    slider.addEventListener('mouseenter', ()=> running = false);
+    slider.addEventListener('mouseleave', ()=> running = true);
+    // update idx when user manually selects
+    inputs.forEach((i, j)=> i.addEventListener('change', ()=> idx = j));
+  })();
+</script>

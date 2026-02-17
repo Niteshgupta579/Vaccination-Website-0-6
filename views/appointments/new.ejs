@@ -1,0 +1,77 @@
+<%- include('../partials/header') %>
+
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #333; }
+  h2 { text-align: center; margin: 20px 0; color: #4a90e2; }
+  form { 
+    max-width: 450px; 
+    margin: 20px auto; 
+    padding: 25px; 
+    background: #fff; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+  }
+  label { display: block; margin: 10px 0 5px; font-weight: bold; }
+  input, select, button { 
+    width: 100%; 
+    padding: 10px; 
+    margin-bottom: 15px; 
+    border-radius: 6px; 
+    border: 1px solid #ccc; 
+    font-size: 14px; 
+  }
+  input:focus, select:focus { border-color: #4a90e2; outline: none; }
+  button { 
+    background: #4a90e2; color: #fff; border: none; cursor: pointer; 
+    transition: 0.3s; 
+  }
+  button:hover { background: #357abd; }
+</style>
+
+<h2>Book New Appointment</h2>
+
+<form action="/appointments" method="POST" class="appointment-form">
+  <input type="hidden" name="center" id="centerInput">
+  <label>Child Name:</label>
+  <input type="text" name="childName" required>
+
+  <label>Child DOB:</label>
+  <input type="date" name="childDOB" required>
+
+  <label>Parent Name:</label>
+  <input type="text" name="parentName" required>
+
+  <label>Parent Phone:</label>
+  <input type="text" name="parentPhone" required>
+
+  <label>Appointment Date & Time:</label>
+  <input type="datetime-local" name="scheduledAt" id="scheduledAtInput" required>
+
+  <label>Vaccine:</label>
+  <select name="vaccine" required>
+    <% vaccines.forEach(v => { %>
+      <option value="<%= v._id %>"><%= v.name %></option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Book Appointment</button>
+</form>
+
+<%- include('../partials/footer') %>
+
+<script>
+  // Prefill from query params if provided
+  (function(){
+    const params = new URLSearchParams(window.location.search);
+    const center = params.get('center');
+    const scheduledAt = params.get('scheduledAt');
+    if (center) document.getElementById('centerInput').value = center;
+    if (scheduledAt) {
+      // convert ISO to local datetime-local value
+      const dt = new Date(scheduledAt);
+      const tzOffset = dt.getTimezoneOffset() * 60000;
+      const localISO = new Date(dt - tzOffset).toISOString().slice(0,16);
+      document.getElementById('scheduledAtInput').value = localISO;
+    }
+  })();
+</script>

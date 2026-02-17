@@ -1,0 +1,26 @@
+<%- include('layout', { title: 'Appointments', body: `
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; padding: 20px; }
+    h2 { color: #4a90e2; margin-bottom: 15px; }
+    ul.list { list-style: none; padding: 0; }
+    ul.list li { 
+      background: #fff; 
+      margin-bottom: 10px; 
+      padding: 10px 15px; 
+      border-radius: 5px; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    }
+    strong { color: #e67e22; }
+  </style>
+
+  <h2>Your Appointments</h2>
+  <ul class="list">
+    <% appointments.forEach(ap => { %>
+      <li>
+        <strong><%= ap.childName %></strong> - 
+        <%= ap.vaccine ? ap.vaccine.name : 'No vaccine assigned' %> on 
+        <%= new Date(ap.scheduledAt).toLocaleDateString() %>
+      </li>
+    <% }) %>
+  </ul>
+` }) %>

@@ -1,0 +1,48 @@
+<%- include('partials/header', { title: 'Vaccine History' }) %>
+
+<h2>Vaccine History</h2>
+
+<% if (typeof vaccines !== 'undefined') { %>
+	<!-- Admin-style vaccine inventory table -->
+	<%- include('partials/vaccineTable', { vaccines: vaccines }) %>
+	<a href="/admin/dashboard">Back to Dashboard</a>
+<% } else if (typeof history !== 'undefined') { %>
+	<!-- User vaccine history list -->
+		<% if (history.length === 0) { %>
+			<div class="vaccine-panel">
+				<div class="card empty-state">No vaccine records found.</div>
+			</div>
+		<% } else { %>
+			<div class="vaccine-panel">
+				<div class="card">
+					<h3>Your Vaccine Records</h3>
+					<table class="vaccine-table">
+						<thead>
+							<tr>
+								<th>Child Name</th>
+								<th>Vaccine</th>
+								<th>Date</th>
+								<th>Notes</th>
+							</tr>
+						</thead>
+						<tbody>
+							<% history.forEach(h => { %>
+								<tr>
+									<td><%= h.childName %></td>
+									<td><%= h.vaccineName %></td>
+									<td><%= h.date ? h.date.toDateString() : '' %></td>
+									<td><%= h.notes || '' %></td>
+								</tr>
+							<% }) %>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		<% } %>
+	<a href="/dashboard">Back to Dashboard</a>
+<% } else { %>
+	<p>No vaccine data to display.</p>
+	<a href="/">Go Home</a>
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,217 @@
+<%- include('partials/header', { title: 'Vaccine Information (0–6 Years)' }) %>
+
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f6f8fa;
+    margin: 0;
+    padding: 0;
+  }
+
+  .vaccine-info-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .vaccine-info-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+
+  .intro {
+    text-align: center;
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+
+  .vaccine-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .vaccine-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    background: #f9f9f9;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .vaccine-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+    background: #eef6ff;
+  }
+
+  .vaccine-card h3 {
+    color: #007bff;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+
+  .vaccine-card p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    color: #333;
+  }
+
+  .vaccine-card strong {
+    color: #222;
+  }
+
+  @media (max-width: 600px) {
+    .vaccine-info-container {
+      margin: 20px;
+      padding: 15px;
+    }
+    .vaccine-card {
+      padding: 15px;
+    }
+  }
+</style>
+
+<div class="vaccine-info-container">
+  <h2>Complete Vaccination Schedule (0–6 Years)</h2>
+
+  <p class="intro">
+    Below is the list of all essential vaccines recommended for children from birth to 6 years.
+    Each entry includes its purpose, dosage, and recommended schedule as per the National Immunization Programme.
+  </p>
+
+  <div class="vaccine-list">
+
+    <div class="vaccine-card">
+      <h3>BCG (Bacillus Calmette–Guérin)</h3>
+      <p><strong>Age:</strong> At Birth</p>
+      <p><strong>Disease Prevented:</strong> Tuberculosis</p>
+      <p><strong>Doses:</strong> 1 dose</p>
+      <p><strong>Interval:</strong> —</p>
+      <p><strong>Description:</strong> Protects against severe forms of tuberculosis in infants and young children.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Hepatitis B</h3>
+      <p><strong>Age:</strong> At Birth, 6 Weeks, 10 Weeks, 14 Weeks, 6 Months</p>
+      <p><strong>Disease Prevented:</strong> Hepatitis B virus infection (affects the liver)</p>
+      <p><strong>Doses:</strong> 3–4 doses</p>
+      <p><strong>Interval:</strong> 4–8 weeks between doses</p>
+      <p><strong>Description:</strong> Prevents hepatitis B which can cause liver failure and chronic infection.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>OPV (Oral Polio Vaccine)</h3>
+      <p><strong>Age:</strong> At Birth, 6 Weeks, 10 Weeks, 14 Weeks, Booster at 16–24 Months</p>
+      <p><strong>Disease Prevented:</strong> Poliomyelitis (Polio)</p>
+      <p><strong>Doses:</strong> 4 doses + boosters</p>
+      <p><strong>Interval:</strong> 4 weeks apart for primary doses</p>
+      <p><strong>Description:</strong> Protects children from paralysis caused by poliovirus.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>DTP (Diphtheria, Tetanus, Pertussis)</h3>
+      <p><strong>Age:</strong> 6 Weeks, 10 Weeks, 14 Weeks, 16–24 Months, 4–6 Years</p>
+      <p><strong>Disease Prevented:</strong> Diphtheria, Tetanus, Whooping Cough</p>
+      <p><strong>Doses:</strong> 3 primary + 2 boosters</p>
+      <p><strong>Interval:</strong> 4 weeks apart for primary doses</p>
+      <p><strong>Description:</strong> Combined vaccine to prevent life-threatening infections in children.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Hib (Haemophilus influenzae type b)</h3>
+      <p><strong>Age:</strong> 6 Weeks, 10 Weeks, 14 Weeks</p>
+      <p><strong>Disease Prevented:</strong> Meningitis, Pneumonia</p>
+      <p><strong>Doses:</strong> 3 doses + booster at 15–18 months</p>
+      <p><strong>Description:</strong> Prevents bacterial infections that can cause brain and lung infections.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Rotavirus Vaccine</h3>
+      <p><strong>Age:</strong> 6 Weeks, 10 Weeks, 14 Weeks</p>
+      <p><strong>Disease Prevented:</strong> Severe Diarrhea due to Rotavirus</p>
+      <p><strong>Doses:</strong> 3 doses</p>
+      <p><strong>Description:</strong> Prevents dehydration and hospitalizations caused by diarrhea in infants.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Pentavalent Vaccine</h3>
+      <p><strong>Age:</strong> 6 Weeks, 10 Weeks, 14 Weeks</p>
+      <p><strong>Disease Prevented:</strong> DTP + Hepatitis B + Hib</p>
+      <p><strong>Doses:</strong> 3 doses</p>
+      <p><strong>Description:</strong> Combination vaccine to protect against five major childhood diseases.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>PCV (Pneumococcal Conjugate Vaccine)</h3>
+      <p><strong>Age:</strong> 6 Weeks, 14 Weeks, Booster at 9 Months</p>
+      <p><strong>Disease Prevented:</strong> Pneumonia, Meningitis, Ear Infections</p>
+      <p><strong>Doses:</strong> 3 doses</p>
+      <p><strong>Description:</strong> Prevents bacterial infections caused by Streptococcus pneumoniae.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>IPV (Inactivated Polio Vaccine)</h3>
+      <p><strong>Age:</strong> 6 Weeks, 14 Weeks</p>
+      <p><strong>Disease Prevented:</strong> Poliomyelitis</p>
+      <p><strong>Doses:</strong> 2 doses + booster</p>
+      <p><strong>Description:</strong> Injectable form of polio vaccine that enhances immunity.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>MMR (Measles, Mumps, Rubella)</h3>
+      <p><strong>Age:</strong> 9–12 Months and 15–18 Months</p>
+      <p><strong>Disease Prevented:</strong> Measles, Mumps, Rubella</p>
+      <p><strong>Doses:</strong> 2 doses</p>
+      <p><strong>Description:</strong> Combined vaccine that prevents viral infections which can cause fever, rash, and infertility later in life.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Typhoid Conjugate Vaccine (TCV)</h3>
+      <p><strong>Age:</strong> 9–12 Months</p>
+      <p><strong>Disease Prevented:</strong> Typhoid Fever</p>
+      <p><strong>Doses:</strong> 1 dose</p>
+      <p><strong>Description:</strong> Provides long-term protection against typhoid infection.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Hepatitis A</h3>
+      <p><strong>Age:</strong> 12 Months and 18–24 Months</p>
+      <p><strong>Disease Prevented:</strong> Hepatitis A (Liver Infection)</p>
+      <p><strong>Doses:</strong> 2 doses</p>
+      <p><strong>Description:</strong> Prevents infection transmitted through contaminated food and water.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Varicella (Chickenpox)</h3>
+      <p><strong>Age:</strong> 12–15 Months, 4–6 Years</p>
+      <p><strong>Disease Prevented:</strong> Chickenpox</p>
+      <p><strong>Doses:</strong> 2 doses</p>
+      <p><strong>Description:</strong> Prevents chickenpox, a contagious disease causing rash and fever.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>Influenza Vaccine</h3>
+      <p><strong>Age:</strong> 6 Months and Annually after that</p>
+      <p><strong>Disease Prevented:</strong> Seasonal Flu (Influenza)</p>
+      <p><strong>Doses:</strong> 1 dose yearly</p>
+      <p><strong>Description:</strong> Recommended yearly for protection against changing flu viruses.</p>
+    </div>
+
+    <div class="vaccine-card">
+      <h3>DT (Diphtheria, Tetanus Booster)</h3>
+      <p><strong>Age:</strong> 4–6 Years</p>
+      <p><strong>Disease Prevented:</strong> Diphtheria, Tetanus</p>
+      <p><strong>Doses:</strong> 1 booster dose</p>
+      <p><strong>Description:</strong> Reinforces immunity provided by the initial DTP series.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

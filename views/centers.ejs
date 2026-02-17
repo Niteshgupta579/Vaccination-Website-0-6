@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<section class="centers-page">
+  <h2 class="page-title">Search Your Nearest Vaccination Center</h2>
+  <p class="muted">Login to book your slot</p>
+
+  <div class="centers-grid">
+    <div class="center-card" data-center="Gorakhpur">
+      <h3>Gorakhpur Vaccination Center</h3>
+      <p>Near City Hospital, Gorakhpur</p>
+      <button class="btn view-slots" data-center="Gorakhpur">View Slots</button>
+    </div>
+
+    <div class="center-card" data-center="Kushinagar">
+      <h3>Kushinagar Vaccination Center</h3>
+      <p>Community Health Centre, Kushinagar</p>
+      <button class="btn view-slots" data-center="Kushinagar">View Slots</button>
+    </div>
+
+    <div class="center-card" data-center="Maharajganj">
+      <h3>Maharajganj Vaccination Center</h3>
+      <p>Primary Health Centre, Maharajganj</p>
+      <button class="btn view-slots" data-center="Maharajganj">View Slots</button>
+    </div>
+  </div>
+
+  <!-- Slots Modal -->
+  <div id="slotsModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" aria-label="Close modal">×</button>
+      <h3 id="modalCenterName"></h3>
+
+      <div class="slot-controls">
+        <label for="slotDate">Choose a date</label>
+        <input type="date" id="slotDate">
+      </div>
+
+      <div id="slotsList" class="slots-list"></div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

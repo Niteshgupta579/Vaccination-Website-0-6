@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-logo">
+     <h3>Children Vaccinatioin</h3>
+      <div>
+        <h4 class="footer-brand">Children Vaccination</h4>
+        <p class="muted">A simple portal to manage immunizations, appointments and records for children.</p>
+        <p class="small-muted">© <%= new Date().getFullYear() %> Children Vaccination</p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/appointments/new">Book Appointment</a></li>
+        <li><a href="/appointments">My Appointments</a></li>
+        <li><a href="/vaccine">Vaccine History</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Vaccine Summary</h4>
+      <p>Total Vaccines: <strong><%= typeof totalVaccines !== 'undefined' ? totalVaccines : '—' %></strong></p>
+      <p>Total Appointments: <strong><%= typeof totalAppointments !== 'undefined' ? totalAppointments : '—' %></strong></p>
+    </div>
+  </div>
+
+  <div class="footer-bottom center muted">Reach us at <a href="nniteshgupta8@gmail.com">nniteshgupta8@gmail.com</a></div>
+</footer>

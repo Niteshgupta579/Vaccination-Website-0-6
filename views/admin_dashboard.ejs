@@ -1,0 +1,79 @@
+<%- include('partials/header', { title: 'Admin Dashboard' }) %>
+
+<h2>Welcome, <%= adminName %></h2>
+
+<div class="admin-stats">
+  <div><div>Total Users</div><small><%= totalUsers %></small></div>
+  <div><div>Total Appointments</div><small><%= totalAppointments %></small></div>
+  <div><div>Total Vaccines</div><small><%= totalVaccines %></small></div>
+</div>
+
+<div class="card" style="margin-bottom:18px;">
+  <h3 class="center">Appointments per Month</h3>
+  <canvas id="appointmentsChart"></canvas>
+</div>
+
+<div style="margin-top:20px;">
+  <a href="/admin/vaccine-history">View Vaccine History</a>
+</div>
+
+<div class="vaccine-panel">
+  <div class="card">
+    <h3>Recent Bookings</h3>
+    <% if (recentAppointments && recentAppointments.length > 0) { %>
+      <table class="vaccine-table">
+        <thead>
+          <tr>
+            <th>Booked By</th>
+            <th>Child Name</th>
+            <th>Vaccine</th>
+            <th>Scheduled Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentAppointments.forEach(a => { %>
+            <tr>
+              <td><%= (a.user && a.user.name) ? a.user.name : a.parentName %></td>
+              <td><%= a.childName %></td>
+              <td><%= (a.vaccine && a.vaccine.name) ? a.vaccine.name : '—' %></td>
+              <td><%= a.scheduledAt ? new Date(a.scheduledAt).toLocaleString() : '—' %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <div class="empty-state">No recent bookings found.</div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Server-provided JSON arrays (injected raw)
+  const chartLabelsVar = <%- chartLabels %> || [];
+  const chartDataVar = <%- chartData %> || [];
+
+  const ctx = document.getElementById('appointmentsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: chartLabelsVar,
+      datasets: [{
+        label: 'Appointments per Month',
+        data: chartDataVar,
+        backgroundColor: 'rgba(52, 152, 219, 0.7)',
+        borderColor: '#2980b9',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+</script>
+
+<%- include('partials/footer') %>

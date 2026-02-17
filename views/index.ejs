@@ -1,0 +1,413 @@
+<%- include('layout', { title: 'Home', body: `
+<style>
+  /* ===== Reset & Base Styles (Original) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== NEW COLOR PALETTE (Professional Medical Look) ===== */
+:root {
+  --primary-blue: #007bff; /* Deep, professional Blue */
+  --secondary-green: #28a745; /* Clean, trust-inspiring Green for highlights */
+  --light-bg: #f8f9fa; /* Very light, clean background */
+  --text-dark: #212529; /* Standard dark text */
+}
+
+/* ===== Body Overrides ===== */
+body {
+  background-color: var(--light-bg); /* Use new light background */
+  color: var(--text-dark); /* Use new dark text */
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== Header Overrides ===== */
+header nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  background-color: var(--primary-blue); /* Use new primary blue */
+}
+
+header nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+header nav a:hover {
+  background-color: #0056b3; /* Darker primary blue on hover */
+}
+
+/* ===== Alerts (Kept Original Colors) ===== */
+.alert {
+  text-align: center;
+  margin: 10px auto;
+  padding: 10px 20px;
+  border-radius: 5px;
+  width: 90%;
+  max-width: 500px;
+}
+
+.alert-success {
+  background-color: #27ae60;
+  color: #fff;
+}
+
+.alert-danger {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+/* ===== Footer Overrides ===== */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: var(--primary-blue); /* Use new primary blue */
+  color: #fff;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* ===== Forms Overrides ===== */
+form {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="date"],
+form input[type="datetime-local"],
+form select {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+form input:focus,
+form select:focus {
+  border-color: var(--primary-blue); /* Use new primary blue */
+  outline: none;
+}
+
+form button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-blue); /* Use new primary blue */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+form button:hover {
+  background-color: #0056b3; /* Darker primary blue */
+  transform: translateY(-2px);
+}
+
+form p {
+  text-align: center;
+  margin-top: 15px;
+  color: #666;
+}
+
+form p a {
+  color: var(--primary-blue); /* Use new primary blue */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+form p a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Dashboard Buttons Overrides ===== */
+.dashboard-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.dashboard-actions a {
+  text-decoration: none;
+  padding: 15px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.dashboard-actions a:nth-child(1) { background-color: var(--primary-blue); } /* Primary */
+.dashboard-actions a:nth-child(1):hover { background-color: #0056b3; transform: translateY(-3px); }
+
+.dashboard-actions a:nth-child(2) { background-color: var(--secondary-green); } /* Success */
+.dashboard-actions a:nth-child(2):hover { background-color: #1e7e34; transform: translateY(-3px); }
+
+.dashboard-actions a:nth-child(3) { background-color: #ffc107; color: var(--text-dark); } /* Warning */
+.dashboard-actions a:nth-child(3):hover { background-color: #e0a800; transform: translateY(-3px); }
+
+/* ===== Appointment list (Original) ===== */
+ul.list {
+  list-style: none;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0;
+}
+
+ul.list li {
+  background-color: #fff;
+  margin-bottom: 10px;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+ul.list li strong {
+  color: var(--text-dark);
+}
+
+/* ===== Vaccine History List (Original) ===== */
+ul.vaccine-history {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0;
+  list-style: none;
+}
+
+ul.vaccine-history li {
+  background-color: #fff;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* ======================================= */
+/* ===== 4. NEW HERO SECTION STYLING ===== */
+/* ======================================= */
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 80px 5%;
+  background-color: #ffffff;
+  border-bottom: 5px solid var(--secondary-green);
+  flex-wrap: wrap; 
+}
+
+.hero-content {
+  max-width: 500px;
+  margin-bottom: 30px;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  color: var(--primary-blue);
+  margin-bottom: 10px;
+}
+
+.hero-content h2 {
+  font-size: 1.6rem;
+  color: var(--secondary-green);
+  margin-bottom: 25px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.btn-primary-large {
+  display: inline-block;
+  padding: 15px 35px;
+  background-color: var(--primary-blue); 
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px; 
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+}
+
+.btn-primary-large:hover {
+  background-color: #0056b3;
+  transform: translateY(-3px);
+}
+
+.key-info-box {
+    background-color: #e6f7ff;
+    border-left: 5px solid var(--primary-blue);
+    padding: 18px 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.key-info-box h3 {
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #b3e0ff;
+    padding-bottom: 5px;
+}
+
+/* Vaccine Image Placeholder Style */
+.hero-image-placeholder.vaccine-visual {
+    width: 350px;
+    height: 350px;
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; 
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    border: 5px solid #fff;
+    padding-bottom: 10px;
+}
+
+.image-caption {
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: #fff;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+    text-align: center;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* ======================================= */
+/* ===== 5. HIGHLIGHTS SECTION STYLING ===== */
+/* ======================================= */
+
+.vaccine-highlights-section {
+    padding: 50px 5%;
+    text-align: center;
+    background-color: #e9f5ff; 
+}
+
+.vaccine-highlights-section h2 {
+    color: var(--secondary-green);
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+
+.highlight-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    transition: transform 0.3s;
+    text-align: left;
+    border-top: 5px solid var(--primary-blue);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    border-bottom: 2px dotted #ccc;
+    padding-bottom: 5px;
+}
+
+.card p {
+    color: #666;
+}
+</style>
+  <section class="hero-container">
+    <div class="hero-content">
+      <h1>Protect Their Future, Start Now 💉</h1>
+      <h2>Welcome to the Baby & Toddler Immunization Portal</h2>
+      <p class="subtitle">A dedicated platform to manage and track essential **vaccinations** for children aged **0–6 years**.</p>
+      
+      <div class="key-info-box">
+        <h3>Why Immunize?</h3>
+        <ul>
+          <li>🛡️ **Protection:** Guard your child against serious, preventable diseases.</li>
+          <li>📅 **Schedule:** Never miss a critical immunization date.</li>
+          <li>✅ **Records:** Securely store and access your child's complete vaccine history.</li>
+        </ul>
+      </div>
+
+      <a href="/register" class="btn-primary-large">Register & Manage Records</a>
+      
+    </div>
+    
+    <div 
+      class="hero-image-placeholder vaccine-visual"
+      style="background-image: url('/photo/unsplash.jpg');" 
+    >
+      <p class="image-caption">Safety and health: Every dose counts.</p>
+    </div>
+  </section>
+
+  <div class="vaccine-highlights-section">
+    <h2>Recommended Vaccine Milestones (0-6 Years)</h2>
+    <div class="highlight-cards">
+      <div class="card">
+        <h3>Infancy (0-6 Months)</h3>
+        <p>Focus on **BCG**, **Hepatitis B**, **DTaP**, **Polio**, and **Rotavirus** primary series. These establish foundational immunity.</p>
+      </div>
+      <div class="card">
+        <h3>Toddler (12-18 Months)</h3>
+        <p>Crucial shots including **MMR**, **Varicella**, and boosters for **DTaP** and **Hib**. Preparation for school entry.</p>
+      </div>
+      <div class="card">
+        <h3>Early Childhood (4-6 Years)</h3>
+        <p>Final pre-school boosters for **DTaP**, **Polio**, and **MMR**. Maintaining strong, long-lasting protection.</p>
+      </div>
+    </div>
+  </div>
+` }) %>

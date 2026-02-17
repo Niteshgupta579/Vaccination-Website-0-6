@@ -1,0 +1,39 @@
+<%- include('layout', { title: 'Appointment Detail', body: `
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #4a90e2;
+      margin-bottom: 20px;
+    }
+    .appointment-detail {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    strong {
+      color: #2c3e50;
+    }
+  </style>
+
+  <div class="appointment-detail">
+    <h2>Appointment Detail</h2>
+    <p><strong>Child:</strong> <%= ap.childName %></p>
+    <p><strong>DOB:</strong> <%= new Date(ap.childDOB).toLocaleDateString() %></p>
+    <p><strong>Vaccine:</strong> <%= ap.vaccine.name %></p>
+    <p><strong>Date:</strong> <%= new Date(ap.date).toLocaleDateString() %></p>
+  </div>
+` }) %>

@@ -1,0 +1,25 @@
+<div class="vaccine-panel">
+  <div class="card">
+    <h3>Vaccine Inventory</h3>
+    <table class="vaccine-table">
+      <thead>
+        <tr>
+          <th>Vaccine Name</th>
+          <th>Total Doses</th>
+          <th>Booked Doses</th>
+          <th>Remaining Doses</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% vaccines.forEach(v => { %>
+          <tr>
+            <td><%= v.name %></td>
+            <td><%= v.totalDoses || '—' %></td>
+            <td><%= v.bookedDoses || 0 %></td>
+            <td><%= (v.totalDoses || 0) - (v.bookedDoses || 0) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

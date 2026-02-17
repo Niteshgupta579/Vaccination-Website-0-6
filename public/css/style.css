@@ -1,0 +1,222 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  color: #222;
+  /* Use a clean, neutral background color (no image) */
+  background: linear-gradient(180deg, #f7f9fb 0%, #eef4f9 100%);
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 30px auto;
+  padding: 24px;
+  position: relative;
+}
+
+.navbar {
+  background: #0057b8;
+  color: #fff;
+  padding: 10px 0;
+}
+
+.navbar .logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg,#2d8cff,#1b6fe6);
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(27,111,230,0.18);
+}
+
+.btn-secondary {
+  background: #e0e0e0;
+  color: #333;
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Card-like form + panels */
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(30,40,60,0.08);
+  border: 1px solid rgba(10,20,40,0.04);
+}
+
+.form { padding:0 }
+
+.card input, .card select, .card button {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6eef9;
+}
+
+.form input, .form select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 18px 8px;
+  background: rgba(255,255,255,0.6);
+  margin-top: 40px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+
+/* Utilities */
+.center { text-align:center }
+.muted { color:#6b7280 }
+
+/* Vaccine history / tables */
+.vaccine-panel { max-width:1100px; margin: 18px auto; }
+.vaccine-panel .card { padding:18px 20px }
+.vaccine-table { width:100%; border-collapse: collapse; margin-top:12px }
+.vaccine-table th, .vaccine-table td { padding:12px 14px; text-align:left; border-bottom:1px solid rgba(0,0,0,0.06) }
+.vaccine-table th { background: rgba(10,20,40,0.02); font-weight:600 }
+.vaccine-table tbody tr:hover { background: rgba(10,20,40,0.02) }
+.small-muted { color:#6b7280; font-size:0.95rem }
+.empty-state { padding:30px; text-align:center; color:#475569 }
+
+/* Dashboard map */
+#dashboardMap {
+  width: 100%;
+  height: 320px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.map-card { padding: 10px 12px }
+
+.centers-list {
+  margin-top:12px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.center-item {
+  flex: 1 1 30%;
+  min-width:200px;
+  background: #fff;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 6px 18px rgba(30,40,60,0.04);
+  cursor:pointer;
+}
+.center-item h4 { margin:0 0 6px 0; font-size:15px }
+.center-item p { margin:0; font-size:13px; color:#6b7280 }
+.center-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(30,40,60,0.06); }
+
+/* Admin dashboard styles */
+.admin-stats {
+  display:flex;
+  gap:18px;
+  align-items:stretch;
+  margin: 18px 0 24px;
+}
+.admin-stats > div{
+  flex:1 1 0;
+  background: #fff;
+  padding:14px 18px;
+  border-radius:10px;
+  box-shadow: 0 8px 24px rgba(30,40,60,0.06);
+  border:1px solid rgba(0,0,0,0.03);
+  font-weight:600;
+  color:#1f2937;
+}
+.admin-stats > div small{ display:block; font-weight:500; color:#6b7280; font-size:0.9rem }
+
+#appointmentsChart { width:100% !important; max-height:420px; height:420px }
+
+.recent-bookings h3{ margin-top:0 }
+.recent-bookings .vaccine-table td, .recent-bookings .vaccine-table th { padding:10px 12px }
+
+@media(max-width:800px){
+  .admin-stats { flex-direction:column }
+  #appointmentsChart { height:260px }
+}
+
+/* Footer */
+.site-footer { background: #f3f4f6; padding:28px 0 16px; margin-top:40px; border-top:1px solid rgba(0,0,0,0.06) }
+.footer-grid { display:flex; gap:28px; align-items:flex-start; }
+.footer-col { flex:1 1 0 }
+.footer-col h4 { margin:0 0 8px }
+.footer-col ul { list-style:none; padding:0; margin:0 }
+.footer-col ul li { margin:8px 0 }
+.footer-col a { color:#1f6feb; text-decoration:none; font-weight:600 }
+.footer-bottom { padding-top:12px; font-size:0.95rem }
+
+@media(max-width:860px){ .footer-grid{ flex-direction:column } }
+
+.footer-logo { display:flex; align-items:center; gap:12px }
+.footer-logo img { width:140px; height:auto }
+
+/* Footer brand styling to match header */
+.footer-brand { color: #000; font-weight: 800; margin:0; font-size:1.05rem }
+.site-footer { padding-bottom: 20px }
+
+/* Hero slide image classes (vanilla CSS using photo folder) */
+.hero-slide--diana { background-image: url('/photo/diana-polekhina-ZBstHWt9vLc-unsplash.jpg'); background-size: cover; background-position: center; }
+.hero-slide--unsplash { background-image: url('/photo/unsplash.jpg'); background-size: cover; background-position: center; }
+
+/* Global hero slider styles used on multiple pages */
+.hero-slider { width:100%; max-width:1100px; margin: 20px auto; position:relative; border-radius:12px; overflow:hidden; min-height:240px; }
+.hero-slide { position:absolute; inset:0; background-size:cover; background-position:center; display:none; }
+.hero-slide.active { display:block; }
+.hero-overlay { position:absolute; left:0; right:0; top:0; bottom:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.hero-caption { background: rgba(0,0,0,0.55); color:#fff; padding:12px 18px; border-radius:8px; font-size:18px; font-weight:600; pointer-events:auto; }
+.hero-controls { position:absolute; left:12px; right:12px; top:50%; transform:translateY(-50%); display:flex; justify-content:space-between; pointer-events:auto; }
+.hero-btn { background: rgba(255,255,255,0.9); border:none; padding:8px 10px; border-radius:6px; cursor:pointer; }
+
+/* Right-side thumbnail column */
+.hero-thumbs { position:absolute; right:12px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:5; }
+.hero-thumbs img { width:48px; height:34px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid rgba(255,255,255,0.85); box-shadow: 0 4px 10px rgba(10,20,40,0.06); }
+.hero-thumbs #heroThumbs img { width:48px !important; height:34px !important; max-width:48px !important; max-height:34px !important; display:block; }
+.hero-thumbs img.active-thumb { border-color: #2563eb; box-shadow: 0 6px 14px rgba(37,99,235,0.12); }
+
+@media(max-width:760px){ .hero-thumbs { display:none } .hero-caption { font-size:16px } }
+
+/* CSS-only slider styles */
+.css-slider, .css-slider * { box-sizing: border-box }
+.css-slider { position: relative; max-width:1100px; margin:20px auto; border-radius:12px; overflow:hidden; }
+.css-slider input[type="radio"]{ display:none }
+.css-slider .slides { position:relative; width:100%; height:280px; }
+.css-slider .slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transform:scale(1.02); transition: opacity 600ms ease, transform 600ms ease; }
+.css-slider .slide--diana { background-image: url('/photo/diana-polekhina-ZBstHWt9vLc-unsplash.jpg'); }
+.css-slider .slide--unsplash { background-image: url('/photo/unsplash.jpg'); }
+.css-slider .slide .hero-overlay{ display:flex; align-items:center; justify-content:center; }
+.css-slider .slide.active, .css-slider input#s1:checked ~ .slides .slide.s1, .css-slider input#s2:checked ~ .slides .slide.s2 { opacity:1; transform:scale(1); }
+
+.css-slider .slider-thumbs { position:absolute; right:12px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:6 }
+.css-slider .slider-thumbs .thumb img{ width:56px; height:40px; object-fit:cover; border-radius:6px; border:2px solid rgba(255,255,255,0.9); box-shadow:0 6px 18px rgba(10,20,40,0.08) }
+.css-slider input#s1:checked ~ .slider-thumbs label[for="s1"] img, .css-slider input#s2:checked ~ .slider-thumbs label[for="s2"] img { border-color:#2563eb; box-shadow:0 8px 20px rgba(37,99,235,0.12) }
+
+.css-slider .slider-nav { position:absolute; left:12px; top:50%; transform:translateY(-50%); display:flex; gap:8px; z-index:6 }
+.css-slider .nav-btn{ background:rgba(255,255,255,0.95); padding:8px 10px; border-radius:6px; cursor:pointer; box-shadow:0 6px 14px rgba(10,20,40,0.06) }
+
+@media(max-width:900px){ .css-slider .slides { height:180px } .css-slider .slider-thumbs { display:none } }
